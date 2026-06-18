@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - name: Rustfmt
       run: cargo fmt --all --check
     - name: Clippy
@@ -34,7 +34,7 @@ jobs:
             args: "--no-default-features --features blocking-tls-rustls-ring"
 
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - name: Clippy (${{ matrix.name }})
       run: cargo clippy --all-targets ${{ matrix.args }} -- -D warnings
 
@@ -54,7 +54,7 @@ jobs:
             args: "--no-default-features --features async-tls-rustls-aws-lc-rs,blocking-tls-rustls-aws-lc-rs"
 
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - name: Check (${{ matrix.name }})
       run: cargo check --verbose ${{ matrix.args }}
 
@@ -72,6 +72,6 @@ jobs:
             args: "--no-default-features --features blocking-tls-rustls-ring"
 
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - name: Run tests (${{ matrix.name }})
       run: cargo test --verbose ${{ matrix.args }}
